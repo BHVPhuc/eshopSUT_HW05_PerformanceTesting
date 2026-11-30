@@ -5,7 +5,7 @@
 - **Nhóm:** Nhóm 09 (Quân – Quang – Phúc)
 - **Workflow phụ trách:** **W3 – Detail, Buy & History**
 - **Công cụ sử dụng:** Apache JMeter `5.6.3` + Plugin `jpgc-casutg 3.1.1`, Python `3.13.0`, Task Manager (`node.exe`)
-- **Public GitHub Repo (test plans & CSV):** `[DÁN LINK REPO GITHUB PUBLIC CỦA PHÚC]`
+- **Public GitHub Repo (test plans & CSV):** https://github.com/BHVPhuc/eshopSUT_HW05_PerformanceTesting
 - **Video Demo chính (YouTube Unlisted, ≥ 6 phút):** `[DÁN LINK YOUTUBE DEMO CHÍNH]`
 - **Video Demo Agent Skill (YouTube Unlisted):** `[DÁN LINK YOUTUBE DEMO AGENT SKILL]`
 

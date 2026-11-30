@@ -4,7 +4,7 @@
 - **Nhóm:** Nhóm 09 (Quân – Quang – Phúc)
 - **Workflow:** **W3 – Detail, Buy & History**
 - **Hostname thực thi:** `LAPTOP-KAG`
-- **Public GitHub Repo:** `[DÁN LINK REPO GITHUB PUBLIC CỦA PHÚC]`
+- **Public GitHub Repo:** https://github.com/BHVPhuc/eshopSUT_HW05_PerformanceTesting
 - **Demo Video chính (YouTube Unlisted, ≥ 6 phút):** `[DÁN LINK YOUTUBE DEMO CHÍNH]`
 - **Demo Video Agent Skill (YouTube Unlisted):** `[DÁN LINK YOUTUBE DEMO AGENT SKILL]`
 
