@@ -1,0 +1,11 @@
+﻿c9f8e67 | 23120328 | 2026-12-01 00:02:27 +0700 | docs: add public GitHub repository link to README and report
+ba8eb31 | 23120328 | 2026-11-30 08:50:56 +0700 | docs: add README with self-assessment table and test summary
+d1bb883 | 23120328 | 2026-11-30 08:50:29 +0700 | docs: add main report, AI audit report, and AI critique
+3649f37 | 23120328 | 2026-11-30 08:48:55 +0700 | feat: add reusable performance testing agent skill
+cbea7da | 23120328 | 2026-11-30 08:48:55 +0700 | test: add 12-min soak test results and endurance threshold
+c57b68f | 23120328 | 2026-11-30 08:29:39 +0700 | test: add raw jtl logs, HTML reports, and resource logs for Load/Stress/Spike
+8f47f47 | 23120328 | 2026-11-30 02:15:45 +0700 | feat: add Spike test plan 23120328_Spike_20261130
+6a5aacb | 23120328 | 2026-11-30 02:15:45 +0700 | feat: add Stress test plan 23120328_Stress_20261130
+ac64d87 | 23120328 | 2026-11-30 02:15:45 +0700 | feat: add Load test plan 23120328_Load_20261130
+ce55ed5 | 23120328 | 2026-11-30 02:10:19 +0700 | feat: add W3 CSV datasets and seed/reset scripts
+194443a | 23120328 | 2026-11-30 02:10:19 +0700 | docs: add verified SUT endpoint notes and lockout reset guide

@@ -1,13 +1,13 @@
 # Báo cáo HW05 – Performance Testing (EShop SUT)
 
 - **Môn học:** CS423 / CSC13003 – Software Testing
-- **Sinh viên thực hiện:** Bùi Huỳnh Vĩnh Phúc — **MSSV:** `23120328`
+- **Sinh viên thực hiện:** Bửu Huỳnh Vĩnh Phúc — **MSSV:** `23120328`
 - **Nhóm:** Nhóm 09 (Quân – Quang – Phúc)
 - **Workflow phụ trách:** **W3 – Detail, Buy & History**
 - **Công cụ sử dụng:** Apache JMeter `5.6.3` + Plugin `jpgc-casutg 3.1.1`, Python `3.13.0`, Task Manager (`node.exe`)
 - **Public GitHub Repo (test plans & CSV):** https://github.com/BHVPhuc/eshopSUT_HW05_PerformanceTesting
-- **Video Demo chính (YouTube Unlisted, ≥ 6 phút):** `[DÁN LINK YOUTUBE DEMO CHÍNH]`
-- **Video Demo Agent Skill (YouTube Unlisted):** `[DÁN LINK YOUTUBE DEMO AGENT SKILL]`
+- **Video Demo chính (YouTube Unlisted, ≥ 6 phút):** https://youtu.be/0IOCuN1f8-8
+- **Video Demo Agent Skill (YouTube Unlisted):** https://youtu.be/r2Rw_RwJdzU
 
 ---
 
@@ -39,8 +39,9 @@
 | **Hệ điều hành** | Microsoft Windows 11 Home Single Language (Build `10.0.26200`, 64-bit) |
 | **Runtime & Tool** | Node.js `v26.13.0`, Java `25.0.2 LTS`, Apache JMeter `5.6.3` (`jpgc-casutg 3.1.1`) |
 
-- `[CHÈN ẢNH: evidence/hardware/dxdiag.png]`
-- `[CHÈN ẢNH: evidence/hardware/hostname.png]`
+![Hardware dxdiag](../evidence/hardware/dxdiag.png)
+
+![Hostname & SystemInfo](../evidence/hardware/hostname.png)
 
 ---
 
@@ -83,9 +84,23 @@ Do `database.js` dòng 117 tự chạy `initDatabase()` xóa toàn bộ bảng k
 
 - **Nhận xét ngắn:** Ở `30 VU` (Load) và `140 VU` đỉnh (Spike), hệ thống đáp ứng nhanh (`p95 = 9–13 ms`), chỉ có 1 outlier timeout trên `POST /api/checkout` lúc Load. Khi đẩy lên **`160 VU`** trong Stress (`117,90 RPS`), CPU 1-core của `node.exe` mới đạt `48,96%`, `p95 = 14 ms` và `0,00%` error nên trên cấu hình i5-12500H hệ thống vẫn chịu được tải `160 VU` mà chưa chạm điểm gãy cứng.
 - **Minh chứng kèm theo:**
-  - Load: `[CHÈN ẢNH: evidence/load/jmeter_taskmgr.png]` và `[CHÈN ẢNH: evidence/load/summary_report_gui.png]`
-  - Stress: `[CHÈN ẢNH: evidence/stress/jmeter_taskmgr.png]` và `[CHÈN ẢNH: evidence/stress/aggregate_report_gui.png]`
-  - Spike: `[CHÈN ẢNH: evidence/spike/jmeter_taskmgr.png]` và `[CHÈN ẢNH: evidence/spike/view_results_tree_gui.png]`
+  - **Load (JMeter + Task Manager & Summary Report GUI):**
+
+    ![Load - JMeter & Task Manager](../evidence/load/jmeter_taskmgr.png)
+
+    ![Load - Summary Report GUI](../evidence/load/summary_report_gui.png)
+
+  - **Stress (JMeter + Task Manager & Aggregate Report GUI):**
+
+    ![Stress - JMeter & Task Manager](../evidence/stress/jmeter_taskmgr.png)
+
+    ![Stress - Aggregate Report GUI](../evidence/stress/aggregate_report_gui.png)
+
+  - **Spike (JMeter + Task Manager & View Results Tree GUI):**
+
+    ![Spike - JMeter & Task Manager](../evidence/spike/jmeter_taskmgr.png)
+
+    ![Spike - View Results Tree GUI](../evidence/spike/view_results_tree_gui.png)
 
 ### 2.5. Endurance / Soak Test (12 phút ở 140 VU) & Ngưỡng phần cứng
 Chạy liên tục **12 phút (`720s`)** ở mức **140 VU** ổn định (`23120328_Soak_20261130.jmx`, `08:35:48 → 08:48:08`), thu được `128.700` HTTP samples (`25.708` đơn hàng tạo mới):
@@ -101,10 +116,10 @@ Chạy liên tục **12 phút (`720s`)** ở mức **140 VU** ổn định (`231
 | **CPU `node.exe` trung bình / đỉnh** | **`34,84%` / `47,10%`** (1 core) · **`2,18%` / `2,94%`** (toàn máy 16 luồng) |
 
 - Ngoài vấn đề RAM tăng đều do `userCarts`, bảng `orders` phình lên hơn `25.700` dòng trong 12 phút làm tốc độ `GET /api/orders/my-orders` chậm rõ rệt: **2 phút đầu** có `Avg = 5,47 ms, p95 = 12 ms`, nhưng đến **2 phút cuối** đã tăng lên `Avg = 17,22 ms, p95 = 62 ms` (gấp ~5 lần ở `p95`).
-- `[CHÈN ẢNH: evidence/soak/jmeter_taskmgr.png]`
+![Soak - JMeter & Task Manager](../evidence/soak/jmeter_taskmgr.png)
 
 ### 2.6. Ghi nhận GitHub Issues (`kqanGit/eshop-sut`)
-Các lỗi chức năng và hiệu năng liên quan đến luồng W3 đã kiểm chứng khớp với các issue đang mở trên repo nhóm (`#50`, `#51` về lockout `+2`/`180s`; `#160`, `#161`, `#162` về giỏ hàng/checkout; `#174` về rò RAM `userCarts`; `#176` lộ password; `#177` `200 {}` sản phẩm). Nếu ghi nhận bổ sung hiện tượng `GET /api/orders/my-orders` chậm ~5 lần khi bảng `orders` vượt 25.000 dòng do thiếu index `orders(user_id)`, đính kèm ảnh chụp tại `[CHÈN ẢNH: evidence/issues/]`.
+Các lỗi chức năng và hiệu năng liên quan đến luồng W3 đã kiểm chứng khớp với các issue đang mở trên repo nhóm (`#50`, `#51` về lockout `+2`/`180s`; `#160`, `#161`, `#162` về giỏ hàng/checkout; `#174` về rò RAM `userCarts`; `#176` lộ password; `#177` `200 {}` sản phẩm). Hiện tượng bổ sung phát hiện qua bài Soak là `GET /api/orders/my-orders` chậm ~5 lần khi bảng `orders` vượt `25.000` dòng do thiếu index `orders(user_id)` (được phân tích chi tiết ở Task 2).
 
 ---
 
@@ -167,3 +182,9 @@ flowchart TD
 ## 5. AI Critique (273 từ)
 
 Trong bài tập HW05 này, mình dùng AI để hỗ trợ lên khung JMeter test plan cho luồng W3, viết script Python đọc file `.jtl` và nháp phần phân tích kết quả. Tuy nhiên, kết quả ban đầu của AI vẫn có nhiều chỗ sai hoặc thiếu thực tế nếu không đọc lại code của EShop. Ví dụ khi mới hỏi về luồng đăng nhập và xem sản phẩm, AI mặc định dùng trường `username` thay vì `email` và chỉ kiểm tra HTTP status `200`, nên bỏ sót lỗi của SUT là `GET /api/products/:id` trả về `200` kèm JSON rỗng `{}` khi sai ID. Ngoài ra, AI cũng dễ gộp tài khoản kiểm thử lockout vào chung luồng tải chính hoặc đặt `assume_success` mặc định khiến JMeter báo fail ngay cả khi nhận đúng mã `401/403` như thiết kế. Khi đọc file `.jtl`, AI từng tính nhầm tổng số request vì cộng cả dòng cha `TransactionController` lẫn dòng con HTTP sampler, đồng thời đề xuất thêm connection pool cho PostgreSQL hoặc đánh index cột tồn kho dù backend thực tế chỉ dùng SQLite và không có cột `stock`. Nguyên nhân chính là AI không tự nhìn thấy toàn bộ `database.js` hay `server.js` nếu mình không đưa ngữ cảnh cụ thể, và nó hay suy đoán theo mẫu web thông thường. Qua bài này, mình rút ra nguyên tắc là chỉ xem AI như công cụ dựng khung nhanh; mọi tham số, assertion và nhận định về số liệu đều phải tự kiểm tra lại bằng cách chạy thử trên máy và đối chiếu trực tiếp với mã nguồn cũng như file log gốc.
+
+---
+
+## 6. Mandatory AI Use Disclosure
+
+> "JMeter test plan skeletons (`Load`, `Stress`, `Spike`), the Python `.jtl` analysis script (`analyze_jtl.py`), and initial drafts of Task 2/Task 3 analysis were initially generated by Google Gemini; I reviewed and modified all payload fields (`username` → `email`), added `JSONPathAssertion` checks (`$.id`, `$.name`), isolated `W3_Lockout_Branch` with `bad_users.csv` and `assume_success=true`, tuned VU/think-time/listener configurations, and verified every metric directly from raw `.jtl` logs; all JMeter test executions, 12-minute endurance runs, hardware/Task Manager evidence, demo videos, and the AI Critique were produced and written by me. The detailed AI Audit Report is attached as `report/AI_Audit_Report.md` (and `.pdf`) together with `[AI-03]` and `[AI-05]`. I confirm I did not use AI to generate any artifact listed in the prohibited category."
